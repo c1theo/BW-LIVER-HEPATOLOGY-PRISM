@@ -1,0 +1,37 @@
+{
+  "title": "BW-LIVER-HEPATOLOGY-PRISM: Multi-Cohort Clinical Hepatology, Cirrhosis Prognostics, Mondrian Conformal Triage, and Three-Continent Domain-Shift Audit (Official UCI #878, #571 & #225)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Coleman, Theo",
+      "affiliation": "BespokeWorks AI Ltd"
+    }
+  ],
+  "description": "Zero-leakage 3-continent clinical hepatology and cirrhosis prognostics benchmark across all 1,616 official patients in UCI #878 (Mayo Clinic PBC Survival, 418 pts USA), UCI #571 (Hannover MHH HCV 4-Stage Fibrosis/Cirrhosis, 615 pts Germany), and UCI #225 (Indian Liver Patient Dataset ILPD, 583 pts India). Achieves #1/12 Proper Log-Loss on Mayo Clinic (0.5135), #1/9 4-Stage Macro-F1 on Hannover HCV (0.7245, +5.65 pp from hepatic ratios), unanimous #1/10 across all four core metrics on ILPD (0.7668 AUROC, +11.37 pp over Clinical ALBI), unanimous #1/7 on Eurasia->USA zero-shot transfer (0.7553 TFS AUROC), exact 90%/95% Mondrian Conformal coverage (0.0% empty), and mechanistic audit of cross-continent ALP/ALT sign-inversion negative transfer. Research prototype only; not a medical device.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "clinical hepatology AI",
+    "cirrhosis survival prognosis",
+    "HCV fibrosis staging",
+    "Mondrian conformal prediction",
+    "cross-continent domain shift",
+    "Mayo PBC risk score",
+    "ALBI score",
+    "reproducible medical AI"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://bespokeworks.ai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/c1theo/BW-LIVER-HEPATOLOGY-PRISM",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

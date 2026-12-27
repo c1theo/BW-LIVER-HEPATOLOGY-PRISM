@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "BW-LIVER-HEPATOLOGY-PRISM: Multi-Cohort Clinical Hepatology, Cirrhosis Prognostics, Mondrian Conformal Triage, and Three-Continent Domain-Shift Audit"
+message: "If you use this software or preprint, please cite it as below."
+type: software
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd
+repository-code: "https://github.com/c1theo/BW-LIVER-HEPATOLOGY-PRISM"
+url: "https://bespokeworks.ai"
+license: MIT
+date-released: "2026-12-27"

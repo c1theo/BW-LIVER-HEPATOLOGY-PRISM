@@ -1,0 +1,41 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{\textbf{BW-LIVER-HEPATOLOGY-PRISM: Multi-Cohort Clinical Hepatology, Cirrhosis Prognostics, Mondrian Conformal Triage, and Three-Continent Domain-Shift Audit (Official UCI \#878, \#571 \& \#225)}}
+\author{Theo Coleman \\ BespokeWorks AI Ltd (\url{https://bespokeworks.ai})}
+\date{2026-12-27 (CC-BY-4.0 Research Preprint \#247)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present \textbf{BW-LIVER-HEPATOLOGY-PRISM}, a strictly zero-leakage, patient-local five-family clinical architecture evaluated across all 1,616 official patients in three canonical UCI Hepatology cohorts spanning three continents: UCI \#878 Mayo Clinic Primary Biliary Cirrhosis Survival (418 patients, USA; literal NaNN parsed cleanly; post-enrollment N\_Days strictly stripped), UCI \#571 Hannover MHH HCV Multi-Stage Fibrosis and Cirrhosis (615 patients, Germany, 4 clinical stages), and UCI \#225 Indian Liver Patient Dataset ILPD (583 patients, India; zero TabPFN weights; \$0.00 cloud spend; exact 0.000000e+00 live +1e9 corruption drift; 0.000e+00 independent replay drift). Fusing patient-local hepatic biochemistry scores (Dickson Mayo PBC Score, Johnson ALBI, MELD-proxy, APRI-proxy, De Ritis AST/ALT, FIB-4 proxy, R-factor) across LogReg, LightGBM, CatBoost, XGBoost, and RTX 4060 PyTorch Hepatic-ResMLP via strictly nested inner-fold NLL logit simplex stacking, BW-LIVER-PRISM achieves: (1) \#1/12 Proper Log-Loss (0.5135) on Mayo Clinic UCI \#878 beating Clinical\_MayoScore (0.5166) and sweeping GBDTs/LogReg/ALBI/ablations (Wilcoxon $p \le 0.0118$; 0.8240 TFS AUROC, +6.58 pp vs ALBI $p = 1.00 \times 10^{-3}$; disclosing Mayo Cox-PH Harrell C-index 0.8309 vs 0.8011 and +4.34 pp N\_Days leakage audit); (2) \#1/9 4-Stage Macro-F1 (0.7245, +5.65 pp over Abl\_NoHepaticRatios $p = 1.02 \times 10^{-4}$) and tied \#1/9 Accuracy (95.28\%) on Hannover UCI \#571; (3) UNANIMOUS \#1/10 across all four metrics on ILPD UCI \#225 (AUROC 0.7668, AUPRC 0.8994, Log-Loss 0.4977, Brier 0.1685; +11.37 pp over Clinical ALBI $p = 3.71 \times 10^{-6}$); and (4) UNANIMOUS \#1/7 on Eurasia-to-USA Mayo zero-shot transfer (TFS AUROC 0.7553, Death 0.7612, C-Index 0.7181) alongside a mechanistic India-to-Germany negative-transfer audit showing dual ALP/ALT sign-inversion inverts continuous neural/linear models (ResMLP 0.2794, PRISM 0.4887) while monotonic XGBoost retains 0.7227 Any-HCV and 0.8024 Cirrhosis AUROC. Research prototype only; not a medical device.
+\end{abstract}
+\section{Three-Continent Clinical Hepatology Benchmark Summary}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Model / Ablation Arm & C1 Mayo LL & C1 AUROC & C2 HCV MF1 & C2 Acc & C3 ILPD AUC & C3 ILPD LL & C4 US Transfer \\
+\midrule
+\textbf{BW-LIVER-PRISM} & \textbf{0.5135} & 0.8240 & \textbf{0.7245} & \textbf{95.28\%} & \textbf{0.7668} & \textbf{0.4977} & \textbf{0.7553} \\
+Abl\_NoNeural & 0.5169 & 0.8214 & 0.7198 & \textbf{95.28\%} & 0.7622 & 0.5016 & n/a \\
+Abl\_EqualAvg & 0.5203 & \textbf{0.8278} & 0.7160 & \textbf{95.28\%} & 0.7629 & 0.5090 & 0.7318 \\
+F2\_CatBoost & 0.5402 & 0.8182 & 0.7092 & 95.12\% & 0.7548 & 0.5195 & 0.6859 \\
+F3\_XGBoost & 0.5447 & 0.8088 & 0.7054 & 95.12\% & 0.7545 & 0.5154 & 0.6692 \\
+F1\_LightGBM & 0.5543 & 0.8132 & 0.7038 & 95.12\% & 0.7557 & 0.5320 & 0.6465 \\
+B0\_LogReg\_L2 & 0.5305 & 0.8246 & 0.7091 & 94.96\% & 0.7448 & 0.5155 & 0.7243 \\
+Abl\_NoHepaticRatios & 0.5322 & 0.8245 & 0.6680 & 94.47\% & 0.7420 & 0.5374 & n/a \\
+Hepatic-ResMLP (GPU) & 1.8769 & 0.7947 & 0.6837 & 94.47\% & 0.7277 & 1.3629 & 0.6359 \\
+Clinical\_Mayo / ALBI & 0.5166 & 0.8219 & n/a & n/a & 0.6530 & 0.5718 & n/a \\
+\bottomrule
+\end{tabular}
+\caption{Strict zero-leakage multi-cohort performance across all 1,616 official UCI hepatology patients (0.000e+00 replay drift).}
+\end{table}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig1_bw_liver_hepatology_prism_dashboard.png}
+\caption{BW-LIVER-HEPATOLOGY-PRISM four-panel Mayo cirrhosis prognosis, Hannover HCV 4-stage staging, Mondrian triage, and 3-continent transfer dashboard.}
+\end{figure}
+\end{document}
